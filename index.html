@@ -106,6 +106,22 @@ th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-weig
 td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
 tr:nth-child(even) td{background:#f5f2ea}
 
+/* memórias */
+.story{display:grid;grid-template-columns:1fr auto;gap:18px 28px;align-items:center;background:var(--navy);color:#fff;border-radius:12px;padding:28px 30px;border-left:8px solid var(--gold);margin-bottom:26px}
+.story .k{color:var(--gold);font-weight:700;font-size:.9rem}
+.story h3{font-family:var(--serif);font-size:1.7rem;line-height:1.15;margin:4px 0 8px}
+.story p{color:#dfe5ee;max-width:62ch;font-size:.98rem}
+.story .btn{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.story .btn:hover{background:#fff;border-color:#fff}
+.mems{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.mem{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.mem .ses{font-size:.88rem;font-weight:700;color:var(--gold-dk)}
+.mem h4{font-family:var(--serif);font-size:1.12rem;line-height:1.25}
+.mem .btn{margin-top:auto;align-self:flex-start}
+.mem .soon{margin-top:auto;font-size:.9rem;color:var(--ink2);font-style:italic}
+.mem.off{background:#f5f2ea}
+@media (max-width:820px){.story{grid-template-columns:1fr;padding:22px 20px}.mem .btn{align-self:stretch}}
+
 /* livro */
 .book{display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:start;background:var(--navy);color:#fff;border-radius:12px;padding:32px}
 .cover{aspect-ratio:2/3;border-radius:4px;background:linear-gradient(160deg,#13274a,#0a1628);border:2px solid var(--gold);padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:8px 8px 0 rgba(227,181,78,.35)}
@@ -158,7 +174,7 @@ footer a{color:var(--gold)}
   .eval{grid-template-columns:1fr}
   .top .mark{display:none}
   .top nav{margin-left:0;gap:0;width:100%;justify-content:space-between}
-  .top nav a{padding:10px 7px;font-size:.86rem}
+  .top nav a{padding:10px 4px;font-size:.8rem}
   .top nav a.nav-prog{display:none}
   .card{padding:18px 16px}
   .card h3{font-size:1.3rem}
@@ -184,6 +200,7 @@ footer a{color:var(--gold)}
     <nav aria-label="Seções">
       <a href="#percurso">Sessões</a>
       <a href="#atividades">Atividades</a>
+      <a href="#memorias">Memórias</a>
       <a href="#livro">Livros</a>
       <a href="#avaliacao">Avaliação</a>
     </nav>
@@ -314,7 +331,8 @@ footer a{color:var(--gold)}
             <li><b>Qual é a evidência?</b> No mínimo uma, datada e com fonte.</li>
           </ol>
           <p>Em sala, cada grupo posiciona sua prática em um diagrama de borboleta coletivo. A discussão parte da distribuição resultante: por que as empresas se concentram nos loops externos, que preservam menos valor?</p>
-          <div class="btns"><a class="btn primary" href="notas/cadeia-circular.html">Abrir o mapa da Cadeia Circular</a></div>
+          <p>A estória <i>A Semana da Fonte Viva</i>, lida em plenária na Sessão 8, termina com a pergunta que motiva esta atividade: e se a cadeia não terminasse na casa do cliente?</p>
+          <div class="btns"><a class="btn primary" href="notas/cadeia-circular.html">Abrir o mapa da Cadeia Circular</a><a class="btn" href="memorias/a-semana-da-fonte-viva.pdf" target="_blank" rel="noopener">Ler A Semana da Fonte Viva</a></div>
         </div>
       </details>
 
@@ -322,6 +340,22 @@ footer a{color:var(--gold)}
   </div>
 </section>
 
+
+<section class="block" id="memorias">
+  <div class="wrap">
+    <h2>Memórias da turma</h2>
+    <p class="lead">O registro de cada encontro, escrito a partir da gravação: o que a turma perguntou, os exemplos que trouxe e o que foi ao quadro. Não substitui as Notas de Ensino. As memórias serão reunidas no e-book da turma ao final da disciplina.</p>
+    <div class="story">
+      <div>
+        <div class="k">Leitura de encerramento · Sessão 8</div>
+        <h3>A Semana da Fonte Viva</h3>
+        <p>Um cenário executivo em treze partes, lido em plenária, uma parte por participante. Os conceitos da disciplina aparecem nas falas e nas decisões dos personagens, sem nome. A última parte abre a conversa sobre a cadeia circular.</p>
+      </div>
+      <a class="btn" href="memorias/a-semana-da-fonte-viva.pdf" target="_blank" rel="noopener">Ler a estória (PDF)</a>
+    </div>
+    <ul class="mems" id="mems"></ul>
+  </div>
+</section>
 
 <section class="block" id="livro">
   <div class="wrap">
@@ -393,7 +427,7 @@ const NOTA_S1 = "notas/estrategia-operacoes.html";
 const S = [
  {n:"Sessão 1", d:"2026-10-10", h:"13h15 – 15h15", t:"Gestão estratégica de operações",
   leitura:["Notas de Ensino — Estratégia de operações", NOTA_S1], mapa:"notas/mapa-estrategia-operacoes.html", livro:"Cap. 1 — Modelo VCAP", caso:"Rapid Rewards at Southwest Airlines",
-  prep:"Ao final da sessão, formação dos grupos."},
+  prep:"Ao final da sessão, formação dos grupos.", mem:"memorias/memoria-sessao-1.pdf"},
  {n:"Sessões 2 e 3", d:"2026-10-24", h:"10h15 – 15h15<br>com almoço", t:"Excelência operacional: Lean e Lean Kata",
   leitura:["Notas de Ensino — Lean, Kata e Cynefin","notas/lean-kata-cynefin.html"], mapa:"notas/mapa-excelencia-operacional.html", livro:"Cap. 3 — Gestão ágil: Cynefin, Lean e Kata", caso:"Sem caso: Lean Kata aplicado à organização do grupo",
   prep:"Lean Kata: problema, Cynefin, VCAP e primeiro ciclo das cinco perguntas.", act:"#kata",
@@ -410,7 +444,8 @@ const S = [
   extra:["Plataforma de compras","https://tflsixsigma-png.github.io/contrata-o-e-gest-o-de-fornecedores/"]},
  {n:"Sessão 8", d:"2026-11-28", h:"8h00 – 10h00", t:"Cadeia de suprimentos circular",
   leitura:["Cadeia Circular — mapa conceitual interativo","notas/cadeia-circular.html"], livro:"Cap. 4 — Supply Chain Management", caso:"Sem caso: pesquisa de práticas circulares",
-  prep:"Pesquisa de uma prática circular entregue até 27/11.", act:"#circular"},
+  prep:"Pesquisa de uma prática circular entregue até 27/11.", act:"#circular",
+  extra:["Estória: A Semana da Fonte Viva","memorias/a-semana-da-fonte-viva.pdf"]},
  {n:"Sessão 9", d:"2026-12-05", h:"10h15 – 12h15", t:"Trabalho final",
   leitura:null, livro:"Cap. 5 e conclusão executiva (complementar)", caso:"Apresentações dos grupos — 15 minutos cada",
   prep:"Mínimo de dois conceitos ou ferramentas da disciplina; o ciclo de Kata pode ser um deles."}
@@ -427,6 +462,7 @@ route.innerHTML=S.map((s,i)=>{
   const btns=[];
   if(s.leitura) btns.push(`<a class="btn primary" href="${s.leitura[1]}"${s.leitura[1].startsWith("http")?' target="_blank" rel="noopener"':''}>${s.leitura[0]}</a>`);
   if(s.mapa) btns.push(`<a class="btn" href="${s.mapa}">Mapa interativo da aula</a>`);
+  if(s.mem) btns.push(`<a class="btn" href="${s.mem}" target="_blank" rel="noopener">Memória da sessão</a>`);
   if(s.act) btns.push(`<a class="btn" href="${s.act}" data-open="${s.act}">Ver a atividade</a>`);
   if(s.extra) btns.push(`<a class="btn" href="${s.extra[1]}" target="_blank" rel="noopener">${s.extra[0]}</a>`);
   return `<li class="stop ${cls}" id="s${i}">
@@ -436,6 +472,10 @@ route.innerHTML=S.map((s,i)=>{
       ${btns.length?`<div class="btns">${btns.join("")}</div>`:""}
     </div></li>`;
 }).join("");
+
+document.getElementById("mems").innerHTML=S.filter(s=>s.leitura).map(s=>s.mem
+  ?`<li class="mem"><div class="ses">${s.n}</div><h4>${s.t}</h4><a class="btn primary" href="${s.mem}" target="_blank" rel="noopener">Abrir a memória (PDF)</a></li>`
+  :`<li class="mem off"><div class="ses">${s.n}</div><h4>${s.t}</h4><span class="soon">Em breve nesta página</span></li>`).join("");
 
 if(nextIdx>-1){
   const s=S[nextIdx],D=dt(s.d);
